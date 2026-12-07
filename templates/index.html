@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Распознавание компьютерной техники</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="intro">
+            <div class="tag">МАШИННОЕ ОБУЧЕНИЕ · CNN</div>
+            <h1>Распознавание компьютерной техники</h1>
+            <p>Загрузите фотографию, и нейросеть определит изображённый предмет.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Загрузка изображения</h2>
+
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <label class="upload">
+                    <span class="upload-icon">＋</span>
+                    <span>Выберите фотографию</span>
+                    <input type="file" name="file" accept=".jpg,.jpeg,.png" required>
+                </label>
+
+                <button type="submit">Распознать изображение</button>
+            </form>
+
+            <p class="hint">Форматы JPG, JPEG и PNG.</p>
+        </section>
+
+        {% if error %}
+        <section class="result error">
+            <h2>Ошибка</h2>
+            <p>{{ error }}</p>
+        </section>
+        {% endif %}
+
+        {% if result %}
+        <section class="result">
+            <div class="result-label">Результат распознавания</div>
+            <h2>{{ result.name }}</h2>
+
+            <p class="confidence">
+                Уверенность модели:
+                <strong>{{ result.confidence }}%</strong>
+            </p>
+
+            <h3>Вероятности по классам</h3>
+
+            {% for item in result.details %}
+            <div class="probability">
+                <div class="probability-line">
+                    <span>{{ item.name }}</span>
+                    <strong>{{ item.value }}%</strong>
+                </div>
+
+                <div class="track">
+                    <div class="fill" style="width: {{ item.value }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <section class="classes">
+            <h2>Классы распознавания</h2>
+
+            <div class="class-grid">
+                <div class="class-item">
+                    <span>🖱️</span>
+                    <strong>Компьютерная мышь</strong>
+                </div>
+
+                <div class="class-item">
+                    <span>⌨️</span>
+                    <strong>Клавиатура</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Учебный проект по классификации изображений
+        </footer>
+
+    </main>
+
+</body>
+</html>
